@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* v4 推荐直接定义变量或使用 @utility */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 248, 250, 252;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-start-rgb));
+}
+
+/* 修复报错：在 v4 中定义快捷类的方法 */
+@utility container-custom {
+  max-width: 80rem; /* 7xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* 如果你还想保留响应式间距，建议直接用类名组合，或者这样写： */
+@variant sm {
+  .container-custom {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
